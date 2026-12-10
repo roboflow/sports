@@ -85,7 +85,9 @@ class CourtCalibration:
         config: CourtGeometry,
     ) -> None:
         """Validate source geometry and construct its court homography."""
-        self.corners: npt.NDArray[np.float32] = np.asarray(corners, dtype=np.float32)
+        self.corners: npt.NDArray[np.float32] = np.array(
+            corners, dtype=np.float32, copy=True
+        )
         size = np.asarray(frame_size, dtype=float)
         if size.shape != (2,) or not np.isfinite(size).all():
             raise ValueError("frame_size must contain a finite width and height.")
