@@ -66,6 +66,50 @@ class TestCourtCalibration:
 
         np.testing.assert_allclose(transformed, [[14, 7.5]], atol=1e-5)
 
+    @pytest.mark.parametrize(
+        "config_type", [_RectangularCourt, VolleyballCourtConfiguration]
+    )
+    @pytest.mark.parametrize("dimension", ["length", "width"])
+    @pytest.mark.parametrize(
+        "value", [-900, 0, float("nan"), float("inf"), -float("inf")]
+    )
+    def test_rejects_invalid_target_dimensions(
+        self,
+        config_type: type[_RectangularCourt] | type[VolleyballCourtConfiguration],
+        dimension: str,
+        value: float,
+    ) -> None:
+        """Both court extents must be finite and positive before projection."""
+        config = config_type()
+        setattr(config, dimension, value)
+
+        with pytest.raises(
+            ValueError, match=rf"{dimension} must be a finite positive number"
+        ):
+            CourtCalibration(
+                [[10, 10], [310, 10], [310, 170], [10, 170]], (320, 180), config
+            )
+
+    def test_saved_corners_are_independent_of_caller_array(
+        self, tmp_path: Path
+    ) -> None:
+        """Reusing the caller's float32 array leaves saved calibration intact."""
+        corners = np.array(
+            [[10, 10], [310, 10], [310, 170], [10, 170]], dtype=np.float32
+        )
+        config = VolleyballCourtConfiguration()
+        calibration = CourtCalibration(corners, (320, 180), config)
+
+        corners[:, 0] += 5
+        path = tmp_path / "court.json"
+        calibration.save(path)
+        loaded = CourtCalibration.load(path, (320, 180), config)
+
+        points = [[160, 90]]
+        np.testing.assert_allclose(
+            loaded.transform_points(points), calibration.transform_points(points)
+        )
+
     def test_round_trip_preserves_source_json_schema(self, tmp_path: Path) -> None:
         """Saved source corners reload without needing a model or example module."""
         calibration = _calibration()

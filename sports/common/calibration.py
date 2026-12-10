@@ -2,6 +2,8 @@
 
 import json
 from collections.abc import Sequence
+from math import isfinite
+from numbers import Real
 from pathlib import Path
 from typing import Protocol
 
@@ -59,6 +61,7 @@ class CourtCalibration:
         frame_size: Source frame (width, height) in positive integer pixels.
         config: Rectangular court geometry. Length and width define the
             projection's coordinate units and the bounds used by player_mask.
+            Both dimensions must be finite and positive.
 
     Attributes:
         corners: Source perimeter points as a float32 array of shape (4, 2).
@@ -67,8 +70,9 @@ class CourtCalibration:
         transformer: Homography from source pixels to court coordinates.
 
     Raises:
-        ValueError: If source points or dimensions are invalid, the points do
-            not form a convex quadrilateral, or a homography cannot be computed.
+        ValueError: If the source points or frame size are invalid, the corners
+            do not form a convex quadrilateral, the court dimensions are invalid,
+            or a homography cannot be computed.
 
     Example:
         >>> from sports.configs.volleyball import VolleyballCourtConfiguration
@@ -109,6 +113,15 @@ class CourtCalibration:
             raise ValueError(
                 "Court corners must form a convex, nondegenerate quadrilateral."
             )
+        for name in ("length", "width"):
+            dimension = getattr(config, name)
+            if (
+                isinstance(dimension, bool)
+                or not isinstance(dimension, Real)
+                or not isfinite(dimension)
+                or dimension <= 0
+            ):
+                raise ValueError(f"{name} must be a finite positive number.")
         self.config = config
         self.transformer = ViewTransformer(
             source=self.corners,
@@ -134,7 +147,8 @@ class CourtCalibration:
 
         Raises:
             ValueError: If required fields are missing, the JSON is malformed,
-                source geometry is invalid, or the stored resolution differs.
+                source geometry or court dimensions are invalid, or the stored
+                resolution differs.
             OSError: If the calibration file cannot be read.
         """
         with open(path, encoding="utf-8") as handle:
