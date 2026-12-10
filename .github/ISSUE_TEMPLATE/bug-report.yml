@@ -1,0 +1,42 @@
+name: 🐞 Bug Report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: checkboxes
+    attributes:
+      label: Search before asking
+      options:
+        - label: I have searched the existing issues and found no similar bug report.
+          required: true
+
+  - type: textarea
+    attributes:
+      label: Bug
+      description: What happened and what you expected. Include the full error message and traceback.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Minimal reproducible example
+      description: The smallest code or command that shows the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Environment
+      description: Operating system, Python version, commit of this repository and device (CPU, CUDA or MPS).
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Additional
+      description: Anything else you would like to share.
+
+  - type: checkboxes
+    attributes:
+      label: Are you willing to submit a PR?
+      options:
+        - label: Yes, I'd like to help by submitting a PR!

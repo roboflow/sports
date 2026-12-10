@@ -1,0 +1,5 @@
+# Default owner for everything in the repository.
+*            @SkalskiP
+
+# CI, templates and community files.
+.github/**   @Borda
