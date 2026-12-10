@@ -29,6 +29,8 @@ Original data comes from the [DFL - Bundesliga Data Shootout](https://www.kaggle
 - [UMAP](https://umap-learn.readthedocs.io/en/latest/) - Reduces the dimensionality of the extracted features for easier clustering.
 - [KMeans](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) - Clusters the reduced-dimension features to classify players into two teams.
 
+> **RF-DETR port: experimental, in progress.** No RF-DETR checkpoints are published yet, so the demo still runs on YOLOv8. The reason for the port is licensing: YOLOv8 is distributed under AGPL-3.0, while the [RF-DETR](https://github.com/roboflow/rf-detr) package and its Nano to Large detection and Keypoint (Preview) models are released under Apache-2.0.
+
 ## 🛠️ modes
 
 - `PITCH_DETECTION` - Detects the soccer field boundaries and key points in the video. Useful for identifying and visualizing the layout of the soccer pitch.
