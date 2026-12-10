@@ -30,7 +30,7 @@ Original data comes from the [DFL - Bundesliga Data Shootout](https://www.kaggle
 - [UMAP](https://umap-learn.readthedocs.io/en/latest/) - Reduces the dimensionality of the extracted features for easier clustering.
 - [KMeans](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) - Clusters the reduced-dimension features to classify players into two teams.
 
-> **Train with RF-DETR.** Its package and its Nano to Large detection and Keypoint (Preview) models are released under the permissive Apache-2.0 license, while YOLO is AGPL-3.0. RF-DETR also reports better performance than newer YOLO models on the [COCO benchmarks](https://github.com/roboflow/rf-detr#benchmarks); the two have not yet been compared on these soccer datasets.
+> **Train with RF-DETR.** Its package and its Nano to Large detection and Keypoint (Preview) models are released under the permissive Apache-2.0 license, while the YOLO models used in this demo are AGPL-3.0. RF-DETR also reports better performance than newer YOLO models on the [COCO benchmarks](https://github.com/roboflow/rf-detr#benchmarks); the two have not yet been compared on these soccer datasets.
 >
 > The port of the demo itself is experimental and in progress: no RF-DETR checkpoints are published yet, so the demo still runs on YOLO.
 
