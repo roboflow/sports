@@ -3,7 +3,6 @@
 from dataclasses import dataclass
 from math import isfinite
 from numbers import Real
-from typing import List, Tuple
 
 
 @dataclass
@@ -65,7 +64,7 @@ class VolleyballCourtConfiguration:
             raise ValueError("attack_line_distance must be less than half the length.")
 
     @property
-    def vertices(self) -> List[Tuple[float, float]]:
+    def vertices(self) -> list[tuple[float, float]]:
         """Return perimeter, net, and attack-line landmarks in court coordinates.
 
         Returns:
@@ -90,7 +89,7 @@ class VolleyballCourtConfiguration:
         ]
 
     @property
-    def edges(self) -> List[Tuple[int, int]]:
+    def edges(self) -> list[tuple[int, int]]:
         """Return the court lines as pairs of one-based landmark indices.
 
         Returns:
@@ -99,7 +98,7 @@ class VolleyballCourtConfiguration:
         return [(1, 2), (2, 3), (3, 4), (4, 1), (5, 6), (7, 8), (9, 10)]
 
     @property
-    def labels(self) -> List[str]:
+    def labels(self) -> list[str]:
         """Return stable two-digit labels in the same order as the landmarks.
 
         Returns:

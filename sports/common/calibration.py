@@ -1,8 +1,9 @@
 """Persist and apply a four-corner calibration for a stationary camera."""
 
 import json
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Protocol, Sequence, Tuple, Union
+from typing import Protocol
 
 import cv2
 import numpy as np
@@ -26,7 +27,7 @@ class CourtGeometry(Protocol):
     width: float
 
     @property
-    def vertices(self) -> Sequence[Tuple[float, float]]:
+    def vertices(self) -> Sequence[tuple[float, float]]:
         """Return court landmarks with the four boundary corners first.
 
         Returns:
@@ -35,7 +36,7 @@ class CourtGeometry(Protocol):
         ...
 
     @property
-    def edges(self) -> Sequence[Tuple[int, int]]:
+    def edges(self) -> Sequence[tuple[int, int]]:
         """Return one-based endpoint indices for court lines.
 
         Returns:
@@ -81,7 +82,7 @@ class CourtCalibration:
     def __init__(
         self,
         corners: npt.ArrayLike,
-        frame_size: Tuple[int, int],
+        frame_size: tuple[int, int],
         config: CourtGeometry,
     ) -> None:
         """Validate source geometry and construct its court homography."""
@@ -93,7 +94,7 @@ class CourtCalibration:
             raise ValueError("frame_size must contain a finite width and height.")
         if (size <= 0).any() or (size != np.floor(size)).any():
             raise ValueError("frame_size must contain positive integer dimensions.")
-        self.frame_size: Tuple[int, int] = (int(size[0]), int(size[1]))
+        self.frame_size: tuple[int, int] = (int(size[0]), int(size[1]))
         if self.corners.shape != (4, 2) or not np.isfinite(self.corners).all():
             raise ValueError("corners must contain four finite [x, y] points.")
         width, height = self.frame_size
@@ -117,8 +118,8 @@ class CourtCalibration:
     @classmethod
     def load(
         cls,
-        path: Union[str, Path],
-        frame_size: Tuple[int, int],
+        path: str | Path,
+        frame_size: tuple[int, int],
         config: CourtGeometry,
     ) -> "CourtCalibration":
         """Read calibration JSON and check that its resolution matches the video.
@@ -152,7 +153,7 @@ class CourtCalibration:
             )
         return calibration
 
-    def save(self, path: Union[str, Path]) -> None:
+    def save(self, path: str | Path) -> None:
         """Write source frame dimensions and corners as UTF-8 JSON.
 
         Target geometry is supplied again when loading; it is not embedded in

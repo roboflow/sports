@@ -1,5 +1,3 @@
-from typing import Dict, Union
-
 import numpy as np
 import numpy.typing as npt
 import pytest
@@ -46,7 +44,7 @@ def test_custom_court_landmarks_follow_dimensions() -> None:
     ],
 )
 def test_invalid_court_geometry_is_rejected(
-    kwargs: Dict[str, Union[float, str]],
+    kwargs: dict[str, float | str],
 ) -> None:
     """Invalid dimensions fail while constructing the configuration."""
     with pytest.raises(ValueError):
@@ -91,7 +89,7 @@ def test_boundaries_remain_visible_without_padding() -> None:
         {"padding": False},
     ],
 )
-def test_invalid_render_parameters_are_rejected(kwargs: Dict[str, float]) -> None:
+def test_invalid_render_parameters_are_rejected(kwargs: dict[str, float]) -> None:
     """Invalid scale and padding cannot allocate a court canvas."""
     with pytest.raises(ValueError):
         draw_court(VolleyballCourtConfiguration(), **kwargs)
@@ -156,7 +154,7 @@ def test_invalid_point_shapes_and_nonfinite_positions_are_rejected(
 
 
 @pytest.mark.parametrize("kwargs", [{"radius": 0}, {"radius": 1.5}, {"thickness": -1}])
-def test_invalid_marker_parameters_are_rejected(kwargs: Dict[str, float]) -> None:
+def test_invalid_marker_parameters_are_rejected(kwargs: dict[str, float]) -> None:
     """Marker radius and border thickness must be positive integers."""
     with pytest.raises(ValueError):
         draw_points_on_court(VolleyballCourtConfiguration(), np.empty((0, 2)), **kwargs)

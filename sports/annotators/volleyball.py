@@ -1,8 +1,9 @@
 """Render an indoor volleyball court and tracked player positions."""
 
+from collections.abc import Sequence
 from math import isfinite
 from numbers import Integral, Real
-from typing import TYPE_CHECKING, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING
 
 import cv2
 import numpy as np
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
 
 def _canvas_shape(
     config: VolleyballCourtConfiguration, padding: int, scale: float
-) -> Tuple[int, int, int]:
+) -> tuple[int, int, int]:
     """Validate rendering dimensions and include both court boundary endpoints."""
     config.validate()
     if isinstance(padding, bool) or not isinstance(padding, Integral) or padding < 0:
@@ -98,7 +99,7 @@ def draw_points_on_court(
     thickness: int = 2,
     padding: int = 30,
     scale: float = 0.3,
-    court: Optional[npt.NDArray[np.uint8]] = None,
+    court: npt.NDArray[np.uint8] | None = None,
 ) -> npt.NDArray[np.uint8]:
     """Draw finite ``(N, 2)`` court positions, modifying a supplied image in place.
 
@@ -215,8 +216,8 @@ def render_radar(
     frame: npt.NDArray[np.uint8],
     court_xy: npt.ArrayLike,
     teams: npt.ArrayLike,
-    config: Optional[VolleyballCourtConfiguration] = None,
-    team_colors: Optional[Sequence[str]] = None,
+    config: VolleyballCourtConfiguration | None = None,
+    team_colors: Sequence[str] | None = None,
 ) -> npt.NDArray[np.uint8]:
     """Blend a court map and team-colored positions into the bottom of a frame.
 

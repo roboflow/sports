@@ -3,7 +3,6 @@
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional, Tuple
 
 import numpy as np
 import numpy.typing as npt
@@ -22,12 +21,12 @@ class _RectangularCourt:
     width: float = 15
 
     @property
-    def vertices(self) -> List[Tuple[float, float]]:
+    def vertices(self) -> list[tuple[float, float]]:
         """Return four corresponding perimeter corners."""
         return [(0, 0), (self.length, 0), (self.length, self.width), (0, self.width)]
 
     @property
-    def edges(self) -> List[Tuple[int, int]]:
+    def edges(self) -> list[tuple[int, int]]:
         """Return one-based perimeter edges."""
         return [(1, 2), (2, 3), (3, 4), (4, 1)]
 
@@ -99,7 +98,7 @@ class TestCourtCalibration:
         ],
     )
     def test_rejects_invalid_source_quadrilateral(
-        self, corners: List[List[float]]
+        self, corners: list[list[float]]
     ) -> None:
         """Invalid quadrilaterals and nonfinite or out-of-frame corners fail."""
         with pytest.raises(ValueError):
@@ -197,7 +196,7 @@ class TestCourtAnnotations:
     @pytest.mark.parametrize("coordinate", [np.nan, np.inf])
     @pytest.mark.parametrize("colors", [None, ()])
     def test_radar_validates_positions_even_when_team_is_not_drawn(
-        self, coordinate: float, colors: Optional[Tuple[str, ...]]
+        self, coordinate: float, colors: tuple[str, ...] | None
     ) -> None:
         """Unknown team IDs cannot hide invalid positions from API validation."""
         frame = np.zeros((180, 320, 3), dtype=np.uint8)
