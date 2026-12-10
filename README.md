@@ -46,6 +46,8 @@ https://github.com/roboflow/sports/assets/26109316/7ad414dd-cc4e-476d-9af3-02dfd
 
 ## 🏆 contribution
 
+See the [contributing guide](.github/CONTRIBUTING.md) before opening a pull request.
+
 Run the tests from the root of a cloned repository with [uv](https://docs.astral.sh/uv/). The `test` dependency group replaces the former `tests` extra.
 
 ```bash

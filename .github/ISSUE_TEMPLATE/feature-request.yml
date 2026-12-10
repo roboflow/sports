@@ -1,0 +1,33 @@
+name: 🤩 Feature Request
+description: Suggest an idea
+labels: [enhancement]
+body:
+  - type: checkboxes
+    attributes:
+      label: Search before asking
+      options:
+        - label: I have searched the existing issues and found no similar feature request.
+          required: true
+
+  - type: textarea
+    attributes:
+      label: Description
+      description: A short description of the feature.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Use case
+      description: How the feature would be used, and by whom.
+
+  - type: textarea
+    attributes:
+      label: Additional
+      description: Anything else you would like to share.
+
+  - type: checkboxes
+    attributes:
+      label: Are you willing to submit a PR?
+      options:
+        - label: Yes, I'd like to help by submitting a PR!
