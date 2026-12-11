@@ -23,26 +23,13 @@ Original data comes from the [DFL - Bundesliga Data Shootout](https://www.kaggle
 
 ## 🧑‍💻 train with your agent
 
-You can also work with Roboflow straight from a coding agent. The [Sentinel](https://github.com/Borda/vision-delivery) community plugin connects Claude Code or Codex to your Roboflow workspace, so you can ask in plain words to fork a dataset, start a training or read its metrics.
+Instead of running a notebook, you can ask a coding agent such as Claude Code or Codex to train on one of the datasets above and report the results.
 
-```bash
-# Claude Code
-claude plugin marketplace add Borda/vision-delivery
-claude plugin install sentinel@sentinel
+1. **[Roboflow MCP server](https://docs.roboflow.com/agents/mcp-server)** (official) connects your agent to your Roboflow workspace. It can create projects, upload and label images, freeze dataset versions, train models, read evaluation results, run inference and search Roboflow Universe.
+2. **[Roboflow skills](https://github.com/roboflow/computer-vision-skills)** (official) teach your agent how to use the platform: which model to pick, how to train it, why it underperforms, how to deploy it and what it costs in credits.
+3. **[Sentinel](https://github.com/Borda/vision-delivery)** (community) checks the work. It fixes a success target before looking at results, measures the cheapest baseline first and ends with a go, revise or stop decision. In Claude Code it also asks for your approval before paid actions.
 
-# Codex
-codex plugin marketplace add https://github.com/Borda/vision-delivery
-codex plugin add sentinel@sentinel
-```
-
-Start a new session and sign in to Roboflow in the browser when asked (in Claude Code, run `/mcp`). Then try:
-
-```text
-Fork https://universe.roboflow.com/roboflow-jvuqo/football-players-detection-3zvbc into my
-Roboflow workspace and train RF-DETR Medium on it. Tell me the cost before you start.
-```
-
-> Training spends Roboflow credits. On Claude Code the plugin asks you to approve paid actions and changes before they run; on Codex it cannot enforce that, so check what the agent is about to do. Never paste an API key into the chat.
+> Training spends Roboflow credits. Never paste an API key into the chat.
 
 ## 🤖 models
 
