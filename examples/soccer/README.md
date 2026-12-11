@@ -21,6 +21,29 @@ Original data comes from the [DFL - Bundesliga Data Shootout](https://www.kaggle
 | soccer ball detection           | [![Download Dataset](https://app.roboflow.com/images/download-dataset-badge.svg)](https://universe.roboflow.com/roboflow-jvuqo/football-ball-detection-rejhg)    | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/roboflow/sports/blob/main/examples/soccer/notebooks/train_ball_detector.ipynb)           | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/roboflow/sports/blob/main/examples/soccer/notebooks/train_ball_detector_yolo.ipynb)           |
 | soccer pitch keypoint detection | [![Download Dataset](https://app.roboflow.com/images/download-dataset-badge.svg)](https://universe.roboflow.com/roboflow-jvuqo/football-field-detection-f07vi)   | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/roboflow/sports/blob/main/examples/soccer/notebooks/train_pitch_keypoint_detector.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/roboflow/sports/blob/main/examples/soccer/notebooks/train_pitch_keypoint_detector_yolo.ipynb) |
 
+## 🧑‍💻 train with your agent
+
+You can also work with Roboflow straight from a coding agent. The [Sentinel](https://github.com/Borda/vision-delivery) community plugin connects Claude Code or Codex to your Roboflow workspace, so you can ask in plain words to fork a dataset, start a training or read its metrics.
+
+```bash
+# Claude Code
+claude plugin marketplace add Borda/vision-delivery
+claude plugin install sentinel@sentinel
+
+# Codex
+codex plugin marketplace add https://github.com/Borda/vision-delivery
+codex plugin add sentinel@sentinel
+```
+
+Start a new session and sign in to Roboflow in the browser when asked (in Claude Code, run `/mcp`). Then try:
+
+```text
+Fork https://universe.roboflow.com/roboflow-jvuqo/football-players-detection-3zvbc into my
+Roboflow workspace and train RF-DETR Medium on it. Tell me the cost before you start.
+```
+
+> Training spends Roboflow credits. On Claude Code the plugin asks you to approve paid actions and changes before they run; on Codex it cannot enforce that, so check what the agent is about to do. Never paste an API key into the chat.
+
 ## 🤖 models
 
 - [RF-DETR](https://github.com/roboflow/rf-detr) (Training, recommended) - Permissively licensed detection and keypoint models; see the training notebooks above.
