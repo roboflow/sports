@@ -25,9 +25,9 @@ Original data comes from the [DFL - Bundesliga Data Shootout](https://www.kaggle
 
 Instead of running a notebook, you can ask a coding agent such as Claude Code or Codex to train on one of the datasets above and report the results.
 
-1. **[Roboflow MCP server](https://docs.roboflow.com/agents/mcp-server)** (official) connects your agent to your Roboflow workspace. It can create projects, upload and label images, freeze dataset versions, train models, read evaluation results, run inference and search Roboflow Universe.
-2. **[Roboflow skills](https://github.com/roboflow/computer-vision-skills)** (official) teach your agent how to use the platform: which model to pick, how to train it, why it underperforms, how to deploy it and what it costs in credits.
-3. **[Sentinel](https://github.com/Borda/vision-delivery)** (community) checks the work. It fixes a success target before looking at results, measures the cheapest baseline first and ends with a go, revise or stop decision. In Claude Code it also asks for your approval before paid actions.
+1. **[Roboflow MCP server](https://docs.roboflow.com/agents/mcp-server)** (official) connects your agent to your Roboflow workspace. It can train models and read evaluation results.
+2. **[Roboflow skills](https://github.com/roboflow/computer-vision-skills)** (official) teach your agent which model to pick, how to train and deploy it, and what it costs in credits.
+3. **[Sentinel](https://github.com/Borda/vision-delivery)** (community) adds checkpoints around the work: a success target agreed before training and a recorded brief before paid actions.
 
 > Training spends Roboflow credits. Never paste an API key into the chat.
 
