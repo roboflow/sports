@@ -21,6 +21,16 @@ Original data comes from the [DFL - Bundesliga Data Shootout](https://www.kaggle
 | soccer ball detection           | [![Download Dataset](https://app.roboflow.com/images/download-dataset-badge.svg)](https://universe.roboflow.com/roboflow-jvuqo/football-ball-detection-rejhg)    | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/roboflow/sports/blob/main/examples/soccer/notebooks/train_ball_detector.ipynb)           | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/roboflow/sports/blob/main/examples/soccer/notebooks/train_ball_detector_yolo.ipynb)           |
 | soccer pitch keypoint detection | [![Download Dataset](https://app.roboflow.com/images/download-dataset-badge.svg)](https://universe.roboflow.com/roboflow-jvuqo/football-field-detection-f07vi)   | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/roboflow/sports/blob/main/examples/soccer/notebooks/train_pitch_keypoint_detector.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/roboflow/sports/blob/main/examples/soccer/notebooks/train_pitch_keypoint_detector_yolo.ipynb) |
 
+## 🧑‍💻 train with your agent
+
+Instead of running a notebook, you can ask a coding agent such as Claude Code or Codex to train on one of the datasets above and report the results.
+
+1. **[Roboflow MCP server](https://docs.roboflow.com/agents/mcp-server)** (official) connects your agent to your Roboflow workspace. It can train models and read evaluation results.
+2. **[Roboflow skills](https://github.com/roboflow/computer-vision-skills)** (official) teach your agent which model to pick, how to train and deploy it, and what it costs in credits.
+3. **[Sentinel](https://github.com/Borda/vision-delivery)** (community) adds checkpoints around the work: a success target agreed before training and a recorded brief before paid actions.
+
+> Training spends Roboflow credits. Never paste an API key into the chat.
+
 ## 🤖 models
 
 - [RF-DETR](https://github.com/roboflow/rf-detr) (Training, recommended) - Permissively licensed detection and keypoint models; see the training notebooks above.
