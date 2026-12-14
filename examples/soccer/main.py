@@ -11,6 +11,7 @@ from ultralytics import YOLO
 
 from sports.annotators.soccer import draw_pitch, draw_points_on_pitch
 from sports.common.ball import BallAnnotator, BallTracker
+from sports.common.device import validate_device
 from sports.common.team import TeamClassifier
 from sports.common.view import ViewTransformer
 from sports.configs.soccer import SoccerPitchConfiguration
@@ -466,6 +467,10 @@ if __name__ == "__main__":
     parser.add_argument("--device", type=str, default="cpu")
     parser.add_argument("--mode", type=Mode, default=Mode.PLAYER_DETECTION)
     args = parser.parse_args()
+    try:
+        validate_device(args.device)
+    except ValueError as error:
+        parser.error(str(error))
     main(
         source_video_path=args.source_video_path,
         target_video_path=args.target_video_path,
