@@ -46,6 +46,8 @@ Instead of running a notebook, you can ask a coding agent such as Claude Code or
 
 ## 🛠️ modes
 
+`--device` defaults to `cpu`. Use `cuda` for an NVIDIA GPU or `mps` for Apple Silicon. The commands below use `mps`, so replace it with `cpu` or `cuda` on other hardware. An unavailable device is rejected up front with the list of devices that work.
+
 - `PITCH_DETECTION` - Detects the soccer field boundaries and key points in the video. Useful for identifying and visualizing the layout of the soccer pitch.
 
   ```bash
