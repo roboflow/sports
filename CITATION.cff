@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: sports
+message: If you use this software, please cite it using the metadata from this file.
+type: software
+authors:
+  - name: Roboflow
+repository-code: "https://github.com/roboflow/sports"
+abstract: Reusable computer vision tools for sports analytics, with a soccer demo.
+keywords:
+  - computer vision
+  - sports analytics
+  - object detection
+  - keypoint detection
+license: MIT
