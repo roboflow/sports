@@ -328,3 +328,31 @@ class TestDrawPitchVoronoiDiagram:
         """The overlay result is a full pitch-sized uint8 image."""
         result = draw_pitch_voronoi_diagram(config, left_player, right_player)
         assert (result.shape, result.dtype) == (draw_pitch(config).shape, np.uint8)
+
+    @pytest.mark.parametrize(
+        "empty_team, expected",
+        [
+            pytest.param(1, BGR_BLUE, id="team-1-empty"),
+            pytest.param(2, BGR_RED, id="team-2-empty"),
+        ],
+    )
+    def test_team_without_players_leaves_the_pitch_to_the_other_team(
+        self, config, left_player, right_player, empty_team, expected
+    ):
+        """With only one team in view, that team controls every pixel."""
+        no_players = np.empty((0, 2))
+        result = draw_pitch_voronoi_diagram(
+            config,
+            no_players if empty_team == 1 else left_player,
+            no_players if empty_team == 2 else right_player,
+            team_1_color=sv.Color.RED,
+            team_2_color=sv.Color.BLUE,
+            opacity=1.0,
+        )
+        assert np.all(result == expected)
+
+    def test_no_players_returns_the_plain_pitch(self, config):
+        """Nobody controls the pitch when both teams are empty."""
+        no_players = np.empty((0, 2))
+        result = draw_pitch_voronoi_diagram(config, no_players, no_players)
+        assert np.array_equal(result, draw_pitch(config))
