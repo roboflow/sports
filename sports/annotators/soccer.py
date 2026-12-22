@@ -246,9 +246,14 @@ def draw_pitch_voronoi_diagram(
 
     Returns:
         np.ndarray: Image of the soccer pitch with the Voronoi diagram overlay.
+            If only one team has players, it controls the whole pitch. If neither
+            does, the pitch is returned without an overlay.
     """
     if pitch is None:
         pitch = draw_pitch(config=config, padding=padding, scale=scale)
+
+    if len(team_1_xy) == 0 and len(team_2_xy) == 0:
+        return pitch.copy()
 
     scaled_width = int(config.width * scale)
     scaled_length = int(config.length * scale)
@@ -274,8 +279,8 @@ def draw_pitch_voronoi_diagram(
     distances_team_1 = calculate_distances(team_1_xy, x_coordinates, y_coordinates)
     distances_team_2 = calculate_distances(team_2_xy, x_coordinates, y_coordinates)
 
-    min_distances_team_1 = np.min(distances_team_1, axis=0)
-    min_distances_team_2 = np.min(distances_team_2, axis=0)
+    min_distances_team_1 = np.min(distances_team_1, axis=0, initial=np.inf)
+    min_distances_team_2 = np.min(distances_team_2, axis=0, initial=np.inf)
 
     control_mask = min_distances_team_1 < min_distances_team_2
 
