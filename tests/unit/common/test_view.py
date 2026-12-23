@@ -55,6 +55,12 @@ class TestConstruction:
         with pytest.raises(ValueError, match="2D"):
             ViewTransformer(points_3d, points_3d)
 
+    @pytest.mark.parametrize("count", [1, 2, 3])
+    def test_rejects_fewer_than_four_points(self, count):
+        """A homography needs four point pairs, so fewer raise the documented error."""
+        with pytest.raises(ValueError, match="could not be calculated"):
+            ViewTransformer(FRAME_CORNERS[:count], FRAME_CORNERS[:count])
+
     def test_rejects_coincident_points(self):
         """Four identical points give no homography and raise the documented error."""
         same = np.zeros((4, 2), dtype=np.float32)

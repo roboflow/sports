@@ -32,6 +32,9 @@ class ViewTransformer:
             raise ValueError("Source and target must have the same shape.")
         if source.shape[1] != 2:
             raise ValueError("Source and target points must be 2D coordinates.")
+        if len(source) < 4:
+            # cv2.findHomography raises cv2.error below four point pairs.
+            raise ValueError("Homography matrix could not be calculated.")
 
         source = source.astype(np.float32)
         target = target.astype(np.float32)
