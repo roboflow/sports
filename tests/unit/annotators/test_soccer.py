@@ -27,7 +27,7 @@ S = 0.1  # default scale in px per cm
 
 @pytest.fixture
 def config() -> SoccerPitchConfiguration:
-    """Default 120 m x 70 m pitch; at scale 0.1 the field is 1200 x 700 px."""
+    """Default 105 m x 68 m pitch; at scale 0.1 the field is 1050 x 680 px."""
     return SoccerPitchConfiguration()
 
 
@@ -80,13 +80,13 @@ class TestDrawPitch:
         "x_cm, y_cm",
         [
             pytest.param(0, 0, id="top-left-corner"),
-            pytest.param(12000, 7000, id="bottom-right-corner"),
-            pytest.param(6000, 0, id="middle-of-top-touch-line"),
-            pytest.param(6000, 3500, id="middle-of-halfway-line"),
-            pytest.param(0, 3500, id="middle-of-left-goal-line"),
-            pytest.param(1100, 3500, id="left-penalty-spot"),
-            pytest.param(12000 - 1100, 3500, id="right-penalty-spot"),
-            pytest.param(6000 + 915, 3500, id="centre-circle-right-point"),
+            pytest.param(10500, 6800, id="bottom-right-corner"),
+            pytest.param(5250, 0, id="middle-of-top-touch-line"),
+            pytest.param(5250, 3400, id="middle-of-halfway-line"),
+            pytest.param(0, 3400, id="middle-of-left-goal-line"),
+            pytest.param(1100, 3400, id="left-penalty-spot"),
+            pytest.param(10500 - 1100, 3400, id="right-penalty-spot"),
+            pytest.param(5250 + 915, 3400, id="centre-circle-right-point"),
         ],
     )
     def test_pitch_markings_are_drawn_in_line_colour(self, config, x_cm, y_cm):
@@ -102,7 +102,7 @@ class TestDrawPitch:
         [
             pytest.param(3000, 1000, id="open-grass-left-of-centre"),
             pytest.param(9000, 6000, id="open-grass-right-of-centre"),
-            pytest.param(6000 + 400, 3500 - 400, id="inside-centre-circle"),
+            pytest.param(5250 + 400, 3400 - 400, id="inside-centre-circle"),
         ],
     )
     def test_open_grass_is_left_as_background(self, config, x_cm, y_cm):
@@ -141,10 +141,10 @@ class TestDrawPointsOnPitch:
     @pytest.mark.parametrize(
         "x_cm, y_cm, scale",
         [
-            pytest.param(6000, 3500, 0.1, id="centre-default-scale"),
+            pytest.param(5250, 3400, 0.1, id="centre-default-scale"),
             pytest.param(0, 0, 0.1, id="origin"),
-            pytest.param(12000, 7000, 0.1, id="far-corner"),
-            pytest.param(6000, 3500, 0.05, id="centre-half-scale"),
+            pytest.param(10500, 6800, 0.1, id="far-corner"),
+            pytest.param(5250, 3400, 0.05, id="centre-half-scale"),
         ],
     )
     def test_point_is_filled_with_face_colour_at_its_scaled_position(
@@ -160,15 +160,15 @@ class TestDrawPointsOnPitch:
     def test_point_has_an_edge_ring_in_edge_colour(self, config):
         """The marker outline (radius 10) is drawn in ``edge_color``."""
         result = draw_points_on_pitch(
-            config, np.array([[6000, 3500]]), edge_color=sv.Color.BLUE, radius=10
+            config, np.array([[5250, 3400]]), edge_color=sv.Color.BLUE, radius=10
         )
-        x, y = px(6000, 3500)
+        x, y = px(5250, 3400)
         ring = result[y, x + 8 : x + 13]
         assert (ring == BGR_BLUE).all(axis=1).any()
 
     def test_every_point_is_drawn(self, config):
         """All given positions are marked, not only the first."""
-        xy = np.array([[2000, 1000], [6000, 3500], [10000, 6000]])
+        xy = np.array([[2000, 1000], [5250, 3400], [10000, 6000]])
         result = draw_points_on_pitch(config, xy, face_color=sv.Color.RED)
         xs, ys = zip(*[px(*p) for p in xy])
         assert (result[list(ys), list(xs)] == BGR_RED).all()
@@ -288,8 +288,8 @@ class TestDrawPitchVoronoiDiagram:
         Team 1 stands at both ends, team 2 in the middle: the far right is
         team 1's, the centre is team 2's.
         """
-        team_1 = np.array([[1000, 3500], [11000, 3500]])
-        team_2 = np.array([[6000, 3500]])
+        team_1 = np.array([[1000, 3500], [9500, 3500]])
+        team_2 = np.array([[5250, 3400]])
         result = draw_pitch_voronoi_diagram(
             config,
             team_1,
@@ -299,8 +299,8 @@ class TestDrawPitchVoronoiDiagram:
             opacity=1.0,
         )
         assert (
-            colour_at(result, *px(11500, 3500)),
-            colour_at(result, *px(6000, 3500)),
+            colour_at(result, *px(10000, 3500)),
+            colour_at(result, *px(5250, 3400)),
         ) == (BGR_RED, BGR_BLUE)
 
     def test_zero_opacity_returns_the_plain_pitch(

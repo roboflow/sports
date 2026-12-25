@@ -166,6 +166,13 @@ class TestVertexGeometry:
             getattr(config, f"{box}_length"),
         ) == (732 + 2 * distance, distance)
 
+    def test_default_pitch_is_105_by_68_metres(self):
+        """The far corner sits at the common professional size.
+
+        The boxes have fixed sizes, so an oversized pitch gives wrong proportions.
+        """
+        assert max(SoccerPitchConfiguration().vertices) == (10500, 6800)
+
     def test_dimensions_propagate_to_vertices(self):
         """Changing pitch size must change the extreme keypoint coordinates."""
         small = SoccerPitchConfiguration(width=6000, length=10000)

@@ -3,8 +3,8 @@ from dataclasses import dataclass, field
 
 @dataclass
 class SoccerPitchConfiguration:
-    width: int = 7000  # [cm]
-    length: int = 12000  # [cm]
+    width: int = 6800  # [cm]
+    length: int = 10500  # [cm]
     penalty_box_width: int = 4032  # [cm]
     penalty_box_length: int = 1650  # [cm]
     goal_box_width: int = 1832  # [cm]
