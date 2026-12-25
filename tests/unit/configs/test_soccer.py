@@ -147,6 +147,32 @@ class TestVertexGeometry:
             0 < config.goal_box_length < config.penalty_box_length < config.length / 2
         )
 
+    @pytest.mark.parametrize(
+        "box, distance",
+        [
+            pytest.param("penalty_box", 1650, id="penalty-area"),
+            pytest.param("goal_box", 550, id="goal-area"),
+        ],
+    )
+    def test_default_boxes_follow_the_laws_of_the_game(self, box, distance):
+        """Law 1: a box reaches ``distance`` cm past each post and into the field.
+
+        The posts are 732 cm apart, so the box is that much wider than two
+        distances.
+        """
+        config = SoccerPitchConfiguration()
+        assert (
+            getattr(config, f"{box}_width"),
+            getattr(config, f"{box}_length"),
+        ) == (732 + 2 * distance, distance)
+
+    def test_default_pitch_is_105_by_68_metres(self):
+        """The far corner sits at the common professional size.
+
+        The boxes have fixed sizes, so an oversized pitch gives wrong proportions.
+        """
+        assert max(SoccerPitchConfiguration().vertices) == (10500, 6800)
+
     def test_dimensions_propagate_to_vertices(self):
         """Changing pitch size must change the extreme keypoint coordinates."""
         small = SoccerPitchConfiguration(width=6000, length=10000)

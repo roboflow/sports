@@ -278,5 +278,5 @@ class TestPitchProjection:
         np.testing.assert_allclose(
             transformer.transform_points(players_in_frame),
             players_on_pitch,
-            atol=1.0,  # 1 cm on a 120 m pitch
+            atol=1.0,  # 1 cm on a 105 m pitch
         )
