@@ -5,9 +5,11 @@
 Install from source with [Python 3.11 or newer](https://www.python.org/).
 
 ```bash
-pip install git+https://github.com/roboflow/sports.git
+git clone https://github.com/roboflow/sports.git
+cd sports
+python -m pip install .
 cd examples/soccer
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ./setup.sh
 ```
 
