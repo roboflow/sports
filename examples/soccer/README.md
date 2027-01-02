@@ -76,7 +76,7 @@ Instead of running a notebook, you can ask a coding agent such as Claude Code or
 
   https://github.com/user-attachments/assets/2fd83678-7790-4f4d-a8c0-065ef38ca031
 
-- `PLAYER_TRACKING` - Tracks players across video frames, maintaining consistent identification. Useful for following player movements and positions throughout the match.
+- `PLAYER_TRACKING` - Tracks players across video frames, maintaining consistent identification. Useful for following player movements and positions throughout the match. Pass `--tracks_csv data/tracks.csv` to also save one row per tracked player per frame with the columns `frame`, `track_id`, `x`, `y`, where `x` and `y` are the bottom-center pixel coordinates of the player's box.
 
   ```bash
   python main.py --source_video_path data/2e57b9_0.mp4 \
