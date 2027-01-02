@@ -1,4 +1,5 @@
 import argparse
+import csv
 import os
 from collections.abc import Iterator
 from enum import Enum
@@ -255,13 +256,27 @@ def run_ball_detection(source_video_path: str, device: str) -> Iterator[np.ndarr
         yield annotated_frame
 
 
-def run_player_tracking(source_video_path: str, device: str) -> Iterator[np.ndarray]:
+def write_track_rows(writer, frame_index: int, detections: sv.Detections) -> None:
+    """Write one CSV row per tracked player in the frame."""
+    if detections.tracker_id is None:
+        return
+    xy = detections.get_anchors_coordinates(sv.Position.BOTTOM_CENTER)
+    for tracker_id, (x, y) in zip(detections.tracker_id, xy):
+        if tracker_id is not None:
+            writer.writerow([frame_index, int(tracker_id), float(x), float(y)])
+
+
+def run_player_tracking(
+    source_video_path: str, device: str, tracks_csv: str | None = None
+) -> Iterator[np.ndarray]:
     """
     Run player tracking on a video and yield annotated frames with tracked players.
 
     Args:
         source_video_path (str): Path to the source video.
         device (str): Device to run the model on (e.g., 'cpu', 'cuda').
+        tracks_csv (str | None): Optional CSV path for per-frame player track
+            coordinates (frame, track_id, x, y).
 
     Yields:
         Iterator[np.ndarray]: Iterator over annotated frames.
@@ -269,19 +284,32 @@ def run_player_tracking(source_video_path: str, device: str) -> Iterator[np.ndar
     player_detection_model = YOLO(PLAYER_DETECTION_MODEL_PATH).to(device=device)
     frame_generator = sv.get_video_frames_generator(source_path=source_video_path)
     tracker = sv.ByteTrack(minimum_consecutive_frames=3)
-    for frame in frame_generator:
-        result = player_detection_model(frame, imgsz=1280, verbose=False)[0]
-        detections = sv.Detections.from_ultralytics(result)
-        detections = tracker.update_with_detections(detections)
+    tracks_file = (
+        open(tracks_csv, "w", newline="", encoding="utf-8") if tracks_csv else None
+    )
+    writer = csv.writer(tracks_file) if tracks_file else None
+    if writer:
+        writer.writerow(["frame", "track_id", "x", "y"])
+    try:
+        for frame_index, frame in enumerate(frame_generator):
+            result = player_detection_model(frame, imgsz=1280, verbose=False)[0]
+            detections = sv.Detections.from_ultralytics(result)
+            detections = tracker.update_with_detections(detections)
 
-        labels = [str(tracker_id) for tracker_id in detections.tracker_id]
+            if writer:
+                write_track_rows(writer, frame_index, detections)
 
-        annotated_frame = frame.copy()
-        annotated_frame = ELLIPSE_ANNOTATOR.annotate(annotated_frame, detections)
-        annotated_frame = ELLIPSE_LABEL_ANNOTATOR.annotate(
-            annotated_frame, detections, labels=labels
-        )
-        yield annotated_frame
+            labels = [str(tracker_id) for tracker_id in detections.tracker_id]
+
+            annotated_frame = frame.copy()
+            annotated_frame = ELLIPSE_ANNOTATOR.annotate(annotated_frame, detections)
+            annotated_frame = ELLIPSE_LABEL_ANNOTATOR.annotate(
+                annotated_frame, detections, labels=labels
+            )
+            yield annotated_frame
+    finally:
+        if tracks_file:
+            tracks_file.close()
 
 
 def run_team_classification(
@@ -421,8 +449,14 @@ def run_radar(source_video_path: str, device: str) -> Iterator[np.ndarray]:
 
 
 def main(
-    source_video_path: str, target_video_path: str, device: str, mode: Mode
+    source_video_path: str,
+    target_video_path: str,
+    device: str,
+    mode: Mode,
+    tracks_csv: str | None = None,
 ) -> None:
+    if tracks_csv is not None and mode != Mode.PLAYER_TRACKING:
+        raise ValueError("--tracks_csv can only be used with PLAYER_TRACKING mode.")
     if mode == Mode.PITCH_DETECTION:
         frame_generator = run_pitch_detection(
             source_video_path=source_video_path, device=device
@@ -437,7 +471,7 @@ def main(
         )
     elif mode == Mode.PLAYER_TRACKING:
         frame_generator = run_player_tracking(
-            source_video_path=source_video_path, device=device
+            source_video_path=source_video_path, device=device, tracks_csv=tracks_csv
         )
     elif mode == Mode.TEAM_CLASSIFICATION:
         frame_generator = run_team_classification(
@@ -465,10 +499,17 @@ if __name__ == "__main__":
     parser.add_argument("--target_video_path", type=str, required=True)
     parser.add_argument("--device", type=str, default="cpu")
     parser.add_argument("--mode", type=Mode, default=Mode.PLAYER_DETECTION)
+    parser.add_argument(
+        "--tracks_csv",
+        type=str,
+        default=None,
+        help="Optional CSV path to save tracked player coordinates in PLAYER_TRACKING mode.",
+    )
     args = parser.parse_args()
     main(
         source_video_path=args.source_video_path,
         target_video_path=args.target_video_path,
         device=args.device,
         mode=args.mode,
+        tracks_csv=args.tracks_csv,
     )
